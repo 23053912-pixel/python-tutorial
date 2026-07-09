@@ -1,0 +1,1452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Programming - Complete Tutorial</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.7;
+            color: #333;
+            background: #f0f2f5;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #306998, #FFD43B);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+            position: relative;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y="50" x="10" font-size="60" fill="rgba(255,255,255,0.1)">🐍</text></svg>');
+            background-size: 100px;
+        }
+
+        .header h1 { font-size: 3em; margin-bottom: 10px; position: relative; }
+        .header p { font-size: 1.3em; opacity: 0.9; position: relative; }
+
+        .dark-mode-toggle {
+            position: fixed; right: 20px; top: 80px;
+            width: 50px; height: 50px;
+            background: #306998; color: white;
+            border: none; border-radius: 50%;
+            cursor: pointer; z-index: 1001;
+            font-size: 1.5em;
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            transition: all 0.3s;
+        }
+
+        .dark-mode-toggle:hover { background: #FFD43B; color: #306998; transform: scale(1.1); }
+
+        .sidebar {
+            position: fixed; left: 0; top: 70px;
+            width: 280px; height: calc(100vh - 70px);
+            background: #fff;
+            box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+            overflow-y: auto; z-index: 1000;
+            padding: 20px 0;
+            transform: translateX(-100%);
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .sidebar.active { transform: translateX(0); }
+
+        .sidebar-toggle {
+            position: fixed; left: 10px; top: 80px;
+            width: 45px; height: 45px;
+            background: #306998; color: white;
+            border: none; border-radius: 8px;
+            cursor: pointer; z-index: 1001;
+            font-size: 1.5em;
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            transition: all 0.3s;
+        }
+
+        .sidebar-toggle:hover { background: #FFD43B; color: #306998; }
+        .sidebar-toggle.active { left: 290px; }
+
+        .sidebar h3 {
+            padding: 15px 20px;
+            background: #306998; color: white;
+            margin: 0; font-size: 1em;
+            position: sticky; top: 0; z-index: 1;
+        }
+
+        .sidebar ul { list-style: none; padding: 10px 0 100px 0; }
+        .sidebar ul li { padding: 10px 20px; border-bottom: 1px solid #eee; }
+        .sidebar ul li a {
+            color: #555; text-decoration: none;
+            display: block; transition: all 0.3s; font-size: 0.9em;
+        }
+        .sidebar ul li a:hover, .sidebar ul li a.active {
+            color: #306998; padding-left: 10px; background: #e8f4fc;
+        }
+
+        .main-content {
+            margin-left: 20px; padding: 30px;
+            transition: margin-left 0.3s ease-in-out;
+        }
+        .main-content.shifted { margin-left: 300px; }
+
+        .section {
+            background: white; border-radius: 15px;
+            padding: 40px; margin-bottom: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+        }
+        .section:hover { transform: translateY(-3px); }
+
+        .section h2 {
+            color: #306998; font-size: 1.8em;
+            margin-bottom: 20px; padding-bottom: 10px;
+            border-bottom: 3px solid #FFD43B;
+            display: inline-block;
+        }
+
+        .section h3 { color: #306998; font-size: 1.3em; margin: 25px 0 15px; }
+        .section p { margin-bottom: 15px; color: #555; }
+
+        .code-block {
+            background: #1e1e1e; color: #d4d4d4;
+            padding: 20px; border-radius: 10px;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95em;
+            overflow-x: auto; position: relative;
+        }
+
+        .code-block::before {
+            content: 'Python';
+            position: absolute; top: 10px; right: 15px;
+            background: #306998; color: white;
+            padding: 2px 10px; border-radius: 5px;
+            font-size: 0.8em;
+        }
+
+        .code-block pre { margin: 0; white-space: pre-wrap; }
+
+        .keyword { color: #569cd6; }
+        .string { color: #ce9178; }
+        .comment { color: #6a9955; }
+        .number { color: #b5cea8; }
+        .function { color: #dcdcaa; }
+        .class-name { color: #4ec9b0; }
+
+        .note {
+            background: #fff3cd; border-left: 4px solid #ffc107;
+            padding: 15px 20px; margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        .note strong { color: #856404; }
+
+        .tip {
+            background: #d4edda; border-left: 4px solid #28a745;
+            padding: 15px 20px; margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        .tip strong { color: #155724; }
+
+        .warning {
+            background: #f8d7da; border-left: 4px solid #dc3545;
+            padding: 15px 20px; margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        .warning strong { color: #721c24; }
+
+        table {
+            width: 100%; border-collapse: collapse;
+            margin: 20px 0; background: white;
+            border-radius: 10px; overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        th { background: #306998; color: white; padding: 15px; text-align: left; }
+        td { padding: 12px 15px; border-bottom: 1px solid #eee; }
+        tr:hover td { background: #f8f9fa; }
+
+        .example-box {
+            background: #f8f9fa; border: 1px solid #dee2e6;
+            border-radius: 10px; padding: 20px; margin: 20px 0;
+        }
+        .example-box h4 { color: #306998; margin-bottom: 10px; }
+
+        ul, ol { margin: 15px 0 15px 30px; }
+        li { margin-bottom: 8px; color: #555; }
+
+        details { margin-top: 10px; }
+        details summary {
+            padding: 10px 15px; background: #e8f4fc;
+            border-radius: 8px; cursor: pointer; transition: background 0.3s;
+        }
+        details summary:hover { background: #d4e8f7; }
+        details[open] summary { background: #306998; color: white; }
+
+        .footer {
+            background: #306998; color: white;
+            text-align: center; padding: 30px; margin-top: 50px;
+        }
+
+        body.dark-mode { background: #1a1a2e; color: #e0e0e0; }
+        body.dark-mode .section { background: #16213e; box-shadow: 0 5px 20px rgba(0,0,0,0.3); }
+        body.dark-mode .section h2 { color: #FFD43B; border-bottom-color: #FFD43B; }
+        body.dark-mode .section h3 { color: #FFD43B; }
+        body.dark-mode .section p, body.dark-mode li { color: #b0b0b0; }
+        body.dark-mode .sidebar { background: #16213e; }
+        body.dark-mode .sidebar h3 { background: #0f3460; }
+        body.dark-mode .sidebar ul li { border-bottom-color: #2a2a4a; }
+        body.dark-mode .sidebar ul li a { color: #b0b0b0; }
+        body.dark-mode .sidebar ul li a:hover, body.dark-mode .sidebar ul li a.active { background: #0f3460; color: #FFD43B; }
+        body.dark-mode table { background: #16213e; }
+        body.dark-mode th { background: #0f3460; }
+        body.dark-mode td { border-bottom-color: #2a2a4a; }
+        body.dark-mode tr:hover td { background: #1a1a3e; }
+        body.dark-mode .note { background: #2a2a1e; }
+        body.dark-mode .tip { background: #1a2e1a; }
+        body.dark-mode .warning { background: #2e1a1a; }
+        body.dark-mode .example-box { background: #1a1a3e; border-color: #2a2a4a; }
+        body.dark-mode .example-box h4 { color: #FFD43B; }
+        body.dark-mode details summary { background: #1a1a3e; color: #b0b0b0; }
+        body.dark-mode details summary:hover { background: #2a2a4a; }
+        body.dark-mode details[open] summary { background: #FFD43B; color: #1a1a2e; }
+        body.dark-mode .footer { background: #0f3460; }
+        body.dark-mode .sidebar-toggle { background: #0f3460; }
+        body.dark-mode .sidebar-toggle:hover { background: #FFD43B; color: #306998; }
+        body.dark-mode .dark-mode-toggle { background: #0f3460; }
+
+        .difficulty { display: inline-block; padding: 3px 10px; border-radius: 15px; font-size: 0.85em; font-weight: bold; }
+        .easy { background: #28a745; color: white; }
+        .medium { background: #ffc107; color: #333; }
+        .hard { background: #dc3545; color: white; }
+
+        @media (max-width: 900px) {
+            .sidebar { width: 100%; }
+            .sidebar.active { transform: translateX(0); }
+            .sidebar-toggle.active { left: calc(100% - 55px); }
+            .main-content, .main-content.shifted { margin-left: 20px; }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <h1>Python Programming</h1>
+        <p>Master Python from Basics to Advanced Concepts</p>
+    </header>
+
+    <button class="dark-mode-toggle" id="darkModeToggle" title="Toggle Dark Mode">&#9790;</button>
+    <button class="sidebar-toggle" id="sidebarToggle">&#9776;</button>
+
+    <nav class="sidebar" id="sidebar">
+        <h3>Table of Contents</h3>
+        <ul>
+            <li><a href="#intro">1. Introduction</a></li>
+            <li><a href="#setup">2. Setup</a></li>
+            <li><a href="#syntax">3. Basic Syntax</a></li>
+            <li><a href="#variables">4. Variables</a></li>
+            <li><a href="#io">5. Input/Output</a></li>
+            <li><a href="#operators">6. Operators</a></li>
+            <li><a href="#conditionals">7. Conditionals</a></li>
+            <li><a href="#loops">8. Loops</a></li>
+            <li><a href="#functions">9. Functions</a></li>
+            <li><a href="#lists">10. Lists</a></li>
+            <li><a href="#tuples">11. Tuples</a></li>
+            <li><a href="#dicts">12. Dictionaries</a></li>
+            <li><a href="#sets">13. Sets</a></li>
+            <li><a href="#strings">14. Strings</a></li>
+            <li><a href="#files">15. File I/O</a></li>
+            <li><a href="#errors">16. Error Handling</a></li>
+            <li><a href="#oop">17. OOP</a></li>
+            <li><a href="#modules">18. Modules</a></li>
+            <li><a href="#practice">19. Practice</a></li>
+        </ul>
+    </nav>
+
+    <main class="main-content">
+        <!-- Introduction -->
+        <section id="intro" class="section">
+            <h2>1. Introduction to Python</h2>
+            
+            <p><strong>Python</strong> is a high-level, interpreted programming language created by <strong>Guido van Rossum</strong> in <strong>1991</strong>. Known for its simple, readable syntax, Python is one of the most popular languages worldwide.</p>
+
+            <h3>Why Learn Python?</h3>
+            <ul>
+                <li><strong>Easy to Learn</strong> - Clean, English-like syntax</li>
+                <li><strong>Versatile</strong> - Web dev, data science, AI/ML, automation</li>
+                <li><strong>High Demand</strong> - Top language for jobs</li>
+                <li><strong>Huge Ecosystem</strong> - Thousands of libraries</li>
+                <li><strong>Cross-Platform</strong> - Runs on Windows, Mac, Linux</li>
+            </ul>
+
+            <h3>Python vs Other Languages</h3>
+            <table>
+                <tr>
+                    <th>Feature</th>
+                    <th>Python</th>
+                    <th>C</th>
+                    <th>Java</th>
+                </tr>
+                <tr>
+                    <td>Learning Curve</td>
+                    <td>Easy</td>
+                    <td>Moderate</td>
+                    <td>Moderate</td>
+                </tr>
+                <tr>
+                    <td>Speed</td>
+                    <td>Slower</td>
+                    <td>Fastest</td>
+                    <td>Fast</td>
+                </tr>
+                <tr>
+                    <td>Typing</td>
+                    <td>Dynamic</td>
+                    <td>Static</td>
+                    <td>Static</td>
+                </tr>
+                <tr>
+                    <td>Use Cases</td>
+                    <td>AI, Web, Data</td>
+                    <td>OS, Embedded</td>
+                    <td>Enterprise, Android</td>
+                </tr>
+            </table>
+
+            <h3>Python 2 vs Python 3</h3>
+            <div class="note">
+                <strong>📌 Important:</strong> Python 2 is outdated (EOL since 2020). Always use Python 3! This tutorial covers Python 3.
+            </div>
+        </section>
+
+        <!-- Setup -->
+        <section id="setup" class="section">
+            <h2>2. Environment Setup</h2>
+            
+            <h3>Installation</h3>
+            <div class="example-box">
+                <h4>Windows:</h4>
+                <p>Download from <code>python.org</code> and check "Add Python to PATH"</p>
+            </div>
+
+            <div class="example-box">
+                <h4>macOS:</h4>
+                <p><code>brew install python3</code></p>
+            </div>
+
+            <div class="example-box">
+                <h4>Linux:</h4>
+                <p><code>sudo apt-get install python3</code></p>
+            </div>
+
+            <h3>First Program</h3>
+            <div class="code-block">
+                <pre><span class="comment"># Save as hello.py</span>
+<span class="function">print</span>(<span class="string">"Hello, World!"</span>)</pre>
+            </div>
+
+            <p><strong>Run in terminal:</strong></p>
+            <div class="code-block">
+                <pre>python3 hello.py</pre>
+            </div>
+
+            <h3>Python Interpreter</h3>
+            <div class="code-block">
+                <pre><span class="comment"># Start interactive Python</span>
+python3
+
+<span class="comment"># Try commands:</span>
+>>> <span class="number">2</span> + <span class="number">3</span>
+<span class="number">5</span>
+>>> <span class="function">print</span>(<span class="string">"Hi"</span>)
+Hi
+>>> <span class="keyword">exit</span>()</pre>
+            </div>
+
+            <div class="tip">
+                <strong>💡 Recommended IDEs:</strong> VS Code, PyCharm, Jupyter Notebook, Thonny (beginners)
+            </div>
+        </section>
+
+        <!-- Basic Syntax -->
+        <section id="syntax" class="section">
+            <h2>3. Basic Syntax</h2>
+            
+            <h3>Python Indentation</h3>
+            <p>Python uses <strong>indentation</strong> (spaces) instead of curly braces to define code blocks.</p>
+
+            <div class="code-block">
+                <pre><span class="comment"># Correct indentation (4 spaces)</span>
+<span class="keyword">if</span> <span class="number">5</span> > <span class="number">3</span>:
+    <span class="function">print</span>(<span class="string">"Five is greater than three"</span>)
+    <span class="function">print</span>(<span class="string">"This is also inside the if"</span>)
+<span class="function">print</span>(<span class="string">"This is outside"</span>)</pre>
+            </div>
+
+            <h3>Comments</h3>
+            <div class="code-block">
+                <pre><span class="comment"># This is a single-line comment</span>
+
+<span class="string">"""
+This is a
+multi-line comment (docstring)
+"""</span>
+
+<span class="string">'Single quotes work too'</span></pre>
+            </div>
+
+            <h3>Multiple Statements per Line</h3>
+            <div class="code-block">
+                <pre><span class="comment"># Using semicolons (not recommended)</span>
+x = <span class="number">5</span>; y = <span class="number">10</span>; <span class="function">print</span>(x + y)</pre>
+            </div>
+
+            <div class="note">
+                <strong>📌 PEP 8 Style Guide:</strong> Use 4 spaces for indentation, 79 characters per line, blank lines between functions.
+            </div>
+        </section>
+
+        <!-- Variables -->
+        <section id="variables" class="section">
+            <h2>4. Variables and Data Types</h2>
+            
+            <p>Variables in Python are created when you assign a value. No declaration needed!</p>
+
+            <h3>Variable Assignment</h3>
+            <div class="code-block">
+                <pre><span class="comment"># Simple assignment</span>
+name = <span class="string">"Alice"</span>
+age = <span class="number">25</span>
+height = <span class="number">5.6</span>
+is_student = <span class="keyword">True</span>
+
+<span class="comment"># Multiple assignment</span>
+x, y, z = <span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>
+
+<span class="comment"># Same value to multiple variables</span>
+a = b = c = <span class="number">0</span>
+
+<span class="comment"># Type checking</span>
+<span class="function">print</span>(<span class="function">type</span>(name))   <span class="comment"># &lt;class 'str'&gt;</span>
+<span class="function">print</span>(<span class="function">type</span>(age))    <span class="comment"># &lt;class 'int'&gt;</span>
+<span class="function">print</span>(<span class="function">type</span>(height)) <span class="comment"># &lt;class 'float'&gt;</span></pre>
+            </div>
+
+            <h3>Data Types</h3>
+            <table>
+                <tr>
+                    <th>Type</th>
+                    <th>Example</th>
+                    <th>Mutable?</th>
+                </tr>
+                <tr>
+                    <td><code>int</code></td>
+                    <td><code>x = 42</code></td>
+                    <td>No</td>
+                </tr>
+                <tr>
+                    <td><code>float</code></td>
+                    <td><code>x = 3.14</code></td>
+                    <td>No</td>
+                </tr>
+                <tr>
+                    <td><code>str</code></td>
+                    <td><code>x = "hello"</code></td>
+                    <td>No</td>
+                </tr>
+                <tr>
+                    <td><code>bool</code></td>
+                    <td><code>x = True</code></td>
+                    <td>No</td>
+                </tr>
+                <tr>
+                    <td><code>list</code></td>
+                    <td><code>x = [1, 2, 3]</code></td>
+                    <td>Yes</td>
+                </tr>
+                <tr>
+                    <td><code>tuple</code></td>
+                    <td><code>x = (1, 2, 3)</code></td>
+                    <td>No</td>
+                </tr>
+                <tr>
+                    <td><code>dict</code></td>
+                    <td><code>x = {"a": 1}</code></td>
+                    <td>Yes</td>
+                </tr>
+                <tr>
+                    <td><code>set</code></td>
+                    <td><code>x = {1, 2, 3}</code></td>
+                    <td>Yes</td>
+                </tr>
+            </table>
+
+            <h3>Type Conversion</h3>
+            <div class="code-block">
+                <pre><span class="comment"># String to int</span>
+age = <span class="function">int</span>(<span class="string">"25"</span>)
+
+<span class="comment"># Int to string</span>
+score = <span class="function">str</span>(<span class="number">100</span>)
+
+<span class="comment"># Int to float</span>
+pi = <span class="function">float</span>(<span class="number">3</span>)
+
+<span class="comment"># Float to int (truncates)</span>
+n = <span class="function">int</span>(<span class="number">3.7</span>)  <span class="comment"># 3</span></pre>
+            </div>
+
+            <div class="warning">
+                <strong>⚠️ Naming Rules:</strong>
+                <ul>
+                    <li>Must start with letter or underscore</li>
+                    <li>Can contain letters, numbers, underscores</li>
+                    <li>Case-sensitive (name ≠ Name)</li>
+                    <li>Cannot use Python keywords (if, for, while, etc.)</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Input/Output -->
+        <section id="io" class="section">
+            <h2>5. Input/Output</h2>
+            
+            <h3>Output with print()</h3>
+            <div class="code-block">
+                <pre><span class="comment"># Basic print</span>
+<span class="function">print</span>(<span class="string">"Hello World"</span>)
+
+<span class="comment"># Multiple values</span>
+<span class="function">print</span>(<span class="string">"Name:"</span>, <span class="string">"Alice"</span>, <span class="string">"Age:"</span>, <span class="number">25</span>)
+
+<span class="comment"># Using f-strings (Python 3.6+)</span>
+name = <span class="string">"Alice"</span>
+age = <span class="number">25</span>
+<span class="function">print</span>(<span class="string">f"Name: <span class="keyword">{</span>name<span class="keyword">}</span>, Age: <span class="keyword">{</span>age<span class="keyword">}</span>"</span>)
+
+<span class="comment"># Using format()</span>
+<span class="function">print</span>(<span class="string">"Name: {}, Age: {}"</span>.<span class="function">format</span>(name, age))
+
+<span class="comment"># End parameter</span>
+<span class="function">print</span>(<span class="string">"Hello"</span>, end=<span class="string">" "</span>)
+<span class="function">print</span>(<span class="string">"World"</span>)  <span class="comment"># Output: Hello World</span></pre>
+            </div>
+
+            <h3>Input with input()</h3>
+            <div class="code-block">
+                <pre><span class="comment"># Always returns a string</span>
+name = <span class="function">input</span>(<span class="string">"Enter your name: "</span>)
+<span class="function">print</span>(<span class="string">f"Hello, <span class="keyword">{</span>name<span class="keyword">}</span>!"</span>)
+
+<span class="comment"># Convert to int</span>
+age = <span class="function">int</span>(<span class="function">input</span>(<span class="string">"Enter your age: "</span>))
+
+<span class="comment"># Convert to float</span>
+height = <span class="function">float</span>(<span class="function">input</span>(<span class="string">"Enter height: "</span>))</pre>
+            </div>
+
+            <div class="note">
+                <strong>📌 Tip:</strong> <code>input()</code> always returns a string. Use <code>int()</code> or <code>float()</code> to convert.
+            </div>
+        </section>
+
+        <!-- Operators -->
+        <section id="operators" class="section">
+            <h2>6. Operators</h2>
+            
+            <h3>Arithmetic Operators</h3>
+            <div class="code-block">
+                <pre>x = <span class="number">10</span>
+y = <span class="number">3</span>
+
+<span class="function">print</span>(x + y)   <span class="comment"># 13  (addition)</span>
+<span class="function">print</span>(x - y)   <span class="comment"># 7   (subtraction)</span>
+<span class="function">print</span>(x * y)   <span class="comment"># 30  (multiplication)</span>
+<span class="function">print</span>(x / y)   <span class="comment"># 3.333 (division)</span>
+<span class="function">print</span>(x // y)  <span class="comment"># 3   (floor division)</span>
+<span class="function">print</span>(x % y)   <span class="comment"># 1   (modulus)</span>
+<span class="function">print</span>(x ** y)  <span class="comment"># 1000 (power)</span></pre>
+            </div>
+
+            <h3>Comparison Operators</h3>
+            <div class="code-block">
+                <pre><span class="function">print</span>(<span class="number">5</span> == <span class="number">5</span>)   <span class="comment"># True</span>
+<span class="function">print</span>(<span class="number">5</span> != <span class="number">3</span>)   <span class="comment"># True</span>
+<span class="function">print</span>(<span class="number">5</span> > <span class="number">3</span>)    <span class="comment"># True</span>
+<span class="function">print</span>(<span class="number">5</span> < <span class="number">3</span>)    <span class="comment"># False</span>
+<span class="function">print</span>(<span class="number">5</span> >= <span class="number">5</span>)   <span class="comment"># True</span>
+<span class="function">print</span>(<span class="number">5</span> <= <span class="number">3</span>)   <span class="comment"># False</span></pre>
+            </div>
+
+            <h3>Logical Operators</h3>
+            <div class="code-block">
+                <pre><span class="function">print</span>(<span class="keyword">True</span> <span class="keyword">and</span> <span class="keyword">False</span>)  <span class="comment"># False</span>
+<span class="function">print</span>(<span class="keyword">True</span> <span class="keyword">or</span> <span class="keyword">False</span>)   <span class="comment"># True</span>
+<span class="function">print</span>(<span class="keyword">not</span> <span class="keyword">True</span>)        <span class="comment"># False</span></pre>
+            </div>
+
+            <h3>Membership Operators</h3>
+            <div class="code-block">
+                <pre>fruits = [<span class="string">"apple"</span>, <span class="string">"banana"</span>, <span class="string">"cherry"</span>]
+
+<span class="function">print</span>(<span class="string">"apple"</span> <span class="keyword">in</span> fruits)   <span class="comment"># True</span>
+<span class="function">print</span>(<span class="string">"grape"</span> <span class="keyword">not in</span> fruits) <span class="comment"># True</span></pre>
+            </div>
+
+            <h3>Identity Operators</h3>
+            <div class="code-block">
+                <pre>a = [<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>]
+b = [<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>]
+c = a
+
+<span class="function">print</span>(a <span class="keyword">is</span> b)      <span class="comment"># False (different objects)</span>
+<span class="function">print</span>(a <span class="keyword">is</span> c)      <span class="comment"># True (same object)</span>
+<span class="function">print</span>(a <span class="keyword">is not</span> b)  <span class="comment"># True</span></pre>
+            </div>
+        </section>
+
+        <!-- Conditionals -->
+        <section id="conditionals" class="section">
+            <h2>7. Conditional Statements</h2>
+            
+            <h3>if Statement</h3>
+            <div class="code-block">
+                <pre>age = <span class="number">18</span>
+
+<span class="keyword">if</span> age >= <span class="number">18</span>:
+    <span class="function">print</span>(<span class="string">"You are an adult"</span>)</pre>
+            </div>
+
+            <h3>if-else</h3>
+            <div class="code-block">
+                <pre>score = <span class="number">75</span>
+
+<span class="keyword">if</span> score >= <span class="number">50</span>:
+    <span class="function">print</span>(<span class="string">"Passed!"</span>)
+<span class="keyword">else</span>:
+    <span class="function">print</span>(<span class="string">"Failed."</span>)</pre>
+            </div>
+
+            <h3>if-elif-else</h3>
+            <div class="code-block">
+                <pre>score = <span class="number">85</span>
+
+<span class="keyword">if</span> score >= <span class="number">90</span>:
+    <span class="function">print</span>(<span class="string">"Grade: A"</span>)
+<span class="keyword">elif</span> score >= <span class="number">80</span>:
+    <span class="function">print</span>(<span class="string">"Grade: B"</span>)
+<span class="keyword">elif</span> score >= <span class="number">70</span>:
+    <span class="function">print</span>(<span class="string">"Grade: C"</span>)
+<span class="keyword">elif</span> score >= <span class="number">60</span>:
+    <span class="function">print</span>(<span class="string">"Grade: D"</span>)
+<span class="keyword">else</span>:
+    <span class="function">print</span>(<span class="string">"Grade: F"</span>)</pre>
+            </div>
+
+            <h3>Nested if</h3>
+            <div class="code-block">
+                <pre>num = <span class="number">15</span>
+
+<span class="keyword">if</span> num > <span class="number">0</span>:
+    <span class="keyword">if</span> num % <span class="number">2</span> == <span class="number">0</span>:
+        <span class="function">print</span>(<span class="string">"Positive even"</span>)
+    <span class="keyword">else</span>:
+        <span class="function">print</span>(<span class="string">"Positive odd"</span>)
+<span class="keyword">else</span>:
+    <span class="function">print</span>(<span class="string">"Not positive"</span>)</pre>
+            </div>
+
+            <h3>Ternary Operator</h3>
+            <div class="code-block">
+                <pre>age = <span class="number">20</span>
+status = <span class="string">"adult"</span> <span class="keyword">if</span> age >= <span class="number">18</span> <span class="keyword">else</span> <span class="string">"minor"</span>
+<span class="function">print</span>(status)  <span class="comment"># adult</span></pre>
+            </div>
+        </section>
+
+        <!-- Loops -->
+        <section id="loops" class="section">
+            <h2>8. Loops</h2>
+            
+            <h3>for Loop</h3>
+            <div class="code-block">
+                <pre><span class="comment"># Iterate over range</span>
+<span class="keyword">for</span> i <span class="keyword">in</span> <span class="function">range</span>(<span class="number">5</span>):
+    <span class="function">print</span>(i)  <span class="comment"># 0, 1, 2, 3, 4</span>
+
+<span class="comment"># Range with start, stop, step</span>
+<span class="keyword">for</span> i <span class="keyword">in</span> <span class="function">range</span>(<span class="number">1</span>, <span class="number">10</span>, <span class="number">2</span>):
+    <span class="function">print</span>(i)  <span class="comment"># 1, 3, 5, 7, 9</span>
+
+<span class="comment"># Iterate over list</span>
+fruits = [<span class="string">"apple"</span>, <span class="string">"banana"</span>, <span class="string">"cherry"</span>]
+<span class="keyword">for</span> fruit <span class="keyword">in</span> fruits:
+    <span class="function">print</span>(fruit)
+
+<span class="comment"># Iterate with index</span>
+<span class="keyword">for</span> i, fruit <span class="keyword">in</span> <span class="function">enumerate</span>(fruits):
+    <span class="function">print</span>(<span class="string">f"<span class="keyword">{</span>i<span class="keyword">}</span>: <span class="keyword">{</span>fruit<span class="keyword">}</span>"</span>)</pre>
+            </div>
+
+            <h3>while Loop</h3>
+            <div class="code-block">
+                <pre>count = <span class="number">0</span>
+<span class="keyword">while</span> count < <span class="number">5</span>:
+    <span class="function">print</span>(count)
+    count += <span class="number">1</span></pre>
+            </div>
+
+            <h3>Loop Control</h3>
+            <div class="code-block">
+                <pre><span class="comment"># break - exit loop</span>
+<span class="keyword">for</span> i <span class="keyword">in</span> <span class="function">range</span>(<span class="number">10</span>):
+    <span class="keyword">if</span> i == <span class="number">5</span>:
+        <span class="keyword">break</span>
+    <span class="function">print</span>(i)  <span class="comment"># 0, 1, 2, 3, 4</span>
+
+<span class="comment"># continue - skip iteration</span>
+<span class="keyword">for</span> i <span class="keyword">in</span> <span class="function">range</span>(<span class="number">10</span>):
+    <span class="keyword">if</span> i % <span class="number">2</span> == <span class="number">0</span>:
+        <span class="keyword">continue</span>
+    <span class="function">print</span>(i)  <span class="comment"># 1, 3, 5, 7, 9</span>
+
+<span class="comment"># pass - do nothing</span>
+<span class="keyword">for</span> i <span class="keyword">in</span> <span class="function">range</span>(<span class="number">5</span>):
+    <span class="keyword">if</span> i == <span class="number">3</span>:
+        <span class="keyword">pass</span>  <span class="comment"># Placeholder</span>
+    <span class="function">print</span>(i)</pre>
+            </div>
+
+            <h3>else in Loops</h3>
+            <div class="code-block">
+                <pre><span class="keyword">for</span> i <span class="keyword">in</span> <span class="function">range</span>(<span class="number">5</span>):
+    <span class="keyword">if</span> i == <span class="number">10</span>:
+        <span class="keyword">break</span>
+<span class="keyword">else</span>:
+    <span class="function">print</span>(<span class="string">"Loop completed without break"</span>)</pre>
+            </div>
+        </section>
+
+        <!-- Functions -->
+        <section id="functions" class="section">
+            <h2>9. Functions</h2>
+            
+            <h3>Basic Function</h3>
+            <div class="code-block">
+                <pre><span class="keyword">def</span> <span class="function">greet</span>(name):
+    <span class="function">print</span>(<span class="string">f"Hello, <span class="keyword">{</span>name<span class="keyword">}</span>!"</span>)
+
+<span class="function">greet</span>(<span class="string">"Alice"</span>)</pre>
+            </div>
+
+            <h3>Return Value</h3>
+            <div class="code-block">
+                <pre><span class="keyword">def</span> <span class="function">add</span>(a, b):
+    <span class="keyword">return</span> a + b
+
+result = <span class="function">add</span>(<span class="number">5</span>, <span class="number">3</span>)
+<span class="function">print</span>(result)  <span class="comment"># 8</span></pre>
+            </div>
+
+            <h3>Default Parameters</h3>
+            <div class="code-block">
+                <pre><span class="keyword">def</span> <span class="function">greet</span>(name, greeting=<span class="string">"Hello"</span>):
+    <span class="function">print</span>(<span class="string">f"<span class="keyword">{</span>greeting<span class="keyword">}</span>, <span class="keyword">{</span>name<span class="keyword">}</span>!"</span>)
+
+<span class="function">greet</span>(<span class="string">"Alice"</span>)           <span class="comment"># Hello, Alice!</span>
+<span class="function">greet</span>(<span class="string">"Bob"</span>, <span class="string">"Hi"</span>)      <span class="comment"># Hi, Bob!</span></pre>
+            </div>
+
+            <h3>*args and **kwargs</h3>
+            <div class="code-block">
+                <pre><span class="keyword">def</span> <span class="function">sum_all</span>(*args):
+    <span class="keyword">return</span> <span class="function">sum</span>(args)
+
+<span class="function">print</span>(<span class="function">sum_all</span>(<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>, <span class="number">4</span>))  <span class="comment"># 10</span>
+
+<span class="keyword">def</span> <span class="function">print_info</span>(**kwargs):
+    <span class="keyword">for</span> key, value <span class="keyword">in</span> kwargs.items():
+        <span class="function">print</span>(<span class="string">f"<span class="keyword">{</span>key<span class="keyword">}</span>: <span class="keyword">{</span>value<span class="keyword">}</span>"</span>)
+
+<span class="function">print_info</span>(name=<span class="string">"Alice"</span>, age=<span class="number">25</span>)</pre>
+            </div>
+
+            <h3>Lambda Functions</h3>
+            <div class="code-block">
+                <pre><span class="comment"># Anonymous one-line functions</span>
+add = <span class="keyword">lambda</span> a, b: a + b
+<span class="function">print</span>(<span class="function">add</span>(<span class="number">5</span>, <span class="number">3</span>))  <span class="comment"># 8</span>
+
+<span class="comment"># Used with map, filter</span>
+nums = [<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>, <span class="number">4</span>, <span class="number">5</span>]
+squares = <span class="function">list</span>(<span class="function">map</span>(<span class="keyword">lambda</span> x: x**<span class="number">2</span>, nums))
+evens = <span class="function">list</span>(<span class="function">filter</span>(<span class="keyword">lambda</span> x: x % <span class="number">2</span> == <span class="number">0</span>, nums))</pre>
+            </div>
+
+            <h3>Scope</h3>
+            <div class="code-block">
+                <pre>x = <span class="number">10</span>  <span class="comment"># Global</span>
+
+<span class="keyword">def</span> <span class="function">my_func</span>():
+    x = <span class="number">20</span>  <span class="comment"># Local</span>
+    <span class="function">print</span>(x)  <span class="comment"># 20</span>
+
+<span class="function">my_func</span>()
+<span class="function">print</span>(x)  <span class="comment"># 10 (global unchanged)</span></pre>
+            </div>
+        </section>
+
+        <!-- Lists -->
+        <section id="lists" class="section">
+            <h2>10. Lists</h2>
+            
+            <p>Lists are ordered, mutable collections that can hold any data type.</p>
+
+            <h3>List Operations</h3>
+            <div class="code-block">
+                <pre><span class="comment"># Create list</span>
+fruits = [<span class="string">"apple"</span>, <span class="string">"banana"</span>, <span class="string">"cherry"</span>]
+
+<span class="comment"># Access</span>
+<span class="function">print</span>(fruits[<span class="number">0</span>])    <span class="comment"># apple</span>
+<span class="function">print</span>(fruits[-<span class="number">1</span>])   <span class="comment"># cherry</span>
+
+<span class="comment"># Slicing</span>
+<span class="function">print</span>(fruits[<span class="number">0</span>:<span class="number">2</span>])  <span class="comment"># ['apple', 'banana']</span>
+
+<span class="comment"># Modify</span>
+fruits[<span class="number">0</span>] = <span class="string">"avocado"</span>
+
+<span class="comment"># Add</span>
+fruits.append(<span class="string">"date"</span>)
+fruits.insert(<span class="number">1</span>, <span class="string">"apricot"</span>)
+fruits.extend([<span class="string">"elderberry"</span>, <span class="string">"fig"</span>])
+
+<span class="comment"># Remove</span>
+fruits.remove(<span class="string">"banana"</span>)
+fruits.pop()       <span class="comment"># Removes last</span>
+fruits.pop(<span class="number">0</span>)     <span class="comment"># Removes first</span>
+<span class="keyword">del</span> fruits[<span class="number">0</span>]
+
+<span class="comment"># Other methods</span>
+fruits.sort()
+fruits.reverse()
+fruits.copy()
+fruits.clear()
+<span class="function">len</span>(fruits)
+<span class="function">min</span>(fruits)
+<span class="function">max</span>(fruits)</pre>
+            </div>
+
+            <h3>List Comprehension</h3>
+            <div class="code-block">
+                <pre><span class="comment"># Basic</span>
+squares = [x**<span class="number">2</span> <span class="keyword">for</span> x <span class="keyword">in</span> <span class="function">range</span>(<span class="number">10</span>)]
+
+<span class="comment"># With condition</span>
+evens = [x <span class="keyword">for</span> x <span class="keyword">in</span> <span class="function">range</span>(<span class="number">20</span>) <span class="keyword">if</span> x % <span class="number">2</span> == <span class="number">0</span>]
+
+<span class="comment"># Nested</span>
+matrix = [[i*<span class="number">3</span>+j <span class="keyword">for</span> j <span class="keyword">in</span> <span class="function">range</span>(<span class="number">3</span>)] <span class="keyword">for</span> i <span class="keyword">in</span> <span class="function">range</span>(<span class="number">3</span>)]</pre>
+            </div>
+        </section>
+
+        <!-- Tuples -->
+        <section id="tuples" class="section">
+            <h2>11. Tuples</h2>
+            
+            <p>Tuples are ordered, <strong>immutable</strong> collections. Use when data shouldn't change.</p>
+
+            <div class="code-block">
+                <pre><span class="comment"># Create tuple</span>
+colors = (<span class="string">"red"</span>, <span class="string">"green"</span>, <span class="string">"blue"</span>)
+
+<span class="comment"># Access</span>
+<span class="function">print</span>(colors[<span class="number">0</span>])    <span class="comment"># red</span>
+
+<span class="comment"># Unpacking</span>
+r, g, b = colors
+<span class="function">print</span>(r)  <span class="comment"># red</span>
+
+<span class="comment"># Single element tuple needs comma</span>
+single = (<span class="number">42</span>,)
+
+<span class="comment"># Tuple methods</span>
+colors.count(<span class="string">"red"</span>)
+colors.index(<span class="string">"green"</span>)
+
+<span class="comment"># Can't modify!</span>
+<span class="comment"># colors[0] = "yellow"  # Error!</span></pre>
+            </div>
+
+            <div class="note">
+                <strong>📌 Tuples vs Lists:</strong> Tuples are faster and use less memory. Use them for fixed data like coordinates, RGB colors, database records.
+            </div>
+        </section>
+
+        <!-- Dictionaries -->
+        <section id="dicts" class="section">
+            <h2>12. Dictionaries</h2>
+            
+            <p>Dictionaries store key-value pairs. Similar to hash maps in other languages.</p>
+
+            <div class="code-block">
+                <pre><span class="comment"># Create dictionary</span>
+person = {
+    <span class="string">"name"</span>: <span class="string">"Alice"</span>,
+    <span class="string">"age"</span>: <span class="number">25</span>,
+    <span class="string">"city"</span>: <span class="string">"New York"</span>
+}
+
+<span class="comment"># Access</span>
+<span class="function">print</span>(person[<span class="string">"name"</span>])        <span class="comment"># Alice</span>
+<span class="function">print</span>(person.get(<span class="string">"phone"</span>, <span class="string">"N/A"</span>))  <span class="comment"># N/A</span>
+
+<span class="comment"># Modify</span>
+person[<span class="string">"age"</span>] = <span class="number">26</span>
+person[<span class="string">"email"</span>] = <span class="string">"alice@email.com"</span>
+
+<span class="comment"># Remove</span>
+<span class="keyword">del</span> person[<span class="string">"city"</span>]
+person.pop(<span class="string">"email"</span>)
+
+<span class="comment"># Methods</span>
+person.keys()
+person.values()
+person.items()
+person.update({<span class="string">"phone"</span>: <span class="string">"123-456"</span>})
+person.copy()
+person.clear()</pre>
+            </div>
+
+            <h3>Dictionary Comprehension</h3>
+            <div class="code-block">
+                <pre>squares = {x: x**<span class="number">2</span> <span class="keyword">for</span> x <span class="keyword">in</span> <span class="function">range</span>(<span class="number">5</span>)}
+<span class="comment"># {0: 0, 1: 1, 2: 4, 3: 9, 4: 16}</span></pre>
+            </div>
+        </section>
+
+        <!-- Sets -->
+        <section id="sets" class="section">
+            <h2>13. Sets</h2>
+            
+            <p>Sets are unordered collections of <strong>unique</strong> elements.</p>
+
+            <div class="code-block">
+                <pre><span class="comment"># Create set</span>
+nums = {<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>, <span class="number">4</span>, <span class="number">5</span>}
+
+<span class="comment"># Remove duplicates</span>
+unique = <span class="function">list</span>(<span class="function">set</span>([<span class="number">1</span>, <span class="number">1</span>, <span class="number">2</span>, <span class="number">2</span>, <span class="number">3</span>]))
+
+<span class="comment"># Add/Remove</span>
+nums.add(<span class="number">6</span>)
+nums.remove(<span class="number">1</span>)
+nums.discard(<span class="number">10</span>)  <span class="comment"># No error if not found</span>
+
+<span class="comment"># Set operations</span>
+a = {<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>}
+b = {<span class="number">3</span>, <span class="number">4</span>, <span class="number">5</span>}
+
+<span class="function">print</span>(a | b)   <span class="comment"># Union: {1,2,3,4,5}</span>
+<span class="function">print</span>(a &amp; b)   <span class="comment"># Intersection: {3}</span>
+<span class="function">print</span>(a - b)   <span class="comment"># Difference: {1,2}</span>
+<span class="function">print</span>(a ^ b)   <span class="comment"># Symmetric diff: {1,2,4,5}</span></pre>
+            </div>
+        </section>
+
+        <!-- Strings -->
+        <section id="strings" class="section">
+            <h2>14. Strings</h2>
+            
+            <div class="code-block">
+                <pre><span class="comment"># String creation</span>
+s1 = <span class="string">"Hello"</span>
+s2 = <span class="string">'World'</span>
+s3 = <span class="string">"""Multi-line
+string"""</span>
+
+<span class="comment"># Slicing</span>
+s = <span class="string">"Hello, World!"</span>
+<span class="function">print</span>(s[<span class="number">0</span>:<span class="number">5</span>])    <span class="comment"># Hello</span>
+<span class="function">print</span>(s[::-<span class="number">1</span>])   <span class="comment"># !dlroW ,olleH</span>
+
+<span class="comment"># Methods</span>
+s.upper()        <span class="comment"># HELLO, WORLD!</span>
+s.lower()        <span class="comment"># hello, world!</span>
+s.strip()        <span class="comment"># Remove whitespace</span>
+s.split(<span class="string">", "</span>)   <span class="comment"># ['Hello', 'World!']</span>
+s.replace(<span class="string">"World"</span>, <span class="string">"Python"</span>)
+s.find(<span class="string">"World"</span>)  <span class="comment"># 7</span>
+s.count(<span class="string">"l"</span>)    <span class="comment"># 3</span>
+s.startswith(<span class="string">"Hello"</span>)  <span class="comment"># True</span>
+s.endswith(<span class="string">"!"</span>)         <span class="comment"># True</span>
+
+<span class="comment"># Check</span>
+<span class="string">"Hello"</span> <span class="keyword">in</span> s   <span class="comment"># True</span>
+s.isdigit()     <span class="comment"># False</span>
+s.isalpha()     <span class="comment"># False</span>
+
+<span class="comment"># Formatting</span>
+name = <span class="string">"Alice"</span>
+<span class="function">print</span>(<span class="string">f"Hello, <span class="keyword">{</span>name<span class="keyword">}</span>!"</span>)        <span class="comment"># f-string</span>
+<span class="function">print</span>(<span class="string">"Hello, {}!"</span>.<span class="function">format</span>(name))  <span class="comment"># format</span>
+<span class="function">print</span>(<span class="string">"Hello, %s!"</span> % name)      <span class="comment"># % formatting</span></pre>
+            </div>
+        </section>
+
+        <!-- File I/O -->
+        <section id="files" class="section">
+            <h2>15. File I/O</h2>
+            
+            <div class="code-block">
+                <pre><span class="comment"># Write to file</span>
+<span class="keyword">with</span> <span class="function">open</span>(<span class="string">"file.txt"</span>, <span class="string">"w"</span>) <span class="keyword">as</span> f:
+    f.write(<span class="string">"Hello, World!\n"</span>)
+    f.write(<span class="string">"Second line\n"</span>)
+
+<span class="comment"># Read from file</span>
+<span class="keyword">with</span> <span class="function">open</span>(<span class="string">"file.txt"</span>, <span class="string">"r"</span>) <span class="keyword">as</span> f:
+    content = f.read()
+    <span class="function">print</span>(content)
+
+<span class="comment"># Read line by line</span>
+<span class="keyword">with</span> <span class="function">open</span>(<span class="string">"file.txt"</span>, <span class="string">"r"</span>) <span class="keyword">as</span> f:
+    <span class="keyword">for</span> line <span class="keyword">in</span> f:
+        <span class="function">print</span>(line.strip())
+
+<span class="comment"># Append</span>
+<span class="keyword">with</span> <span class="function">open</span>(<span class="string">"file.txt"</span>, <span class="string">"a"</span>) <span class="keyword">as</span> f:
+    f.write(<span class="string">"New line\n"</span>)</pre>
+            </div>
+
+            <h3>File Modes</h3>
+            <table>
+                <tr>
+                    <th>Mode</th>
+                    <th>Description</th>
+                </tr>
+                <tr>
+                    <td><code>"r"</code></td>
+                    <td>Read only (default)</td>
+                </tr>
+                <tr>
+                    <td><code>"w"</code></td>
+                    <td>Write (creates/truncates)</td>
+                </tr>
+                <tr>
+                    <td><code>"a"</code></td>
+                    <td>Append</td>
+                </tr>
+                <tr>
+                    <td><code>"x"</code></td>
+                    <td>Create (error if exists)</td>
+                </tr>
+                <tr>
+                    <td><code>"r+"</code></td>
+                    <td>Read and write</td>
+                </tr>
+            </table>
+        </section>
+
+        <!-- Error Handling -->
+        <section id="errors" class="section">
+            <h2>16. Error Handling</h2>
+            
+            <div class="code-block">
+                <pre><span class="keyword">try</span>:
+    num = <span class="function">int</span>(<span class="function">input</span>(<span class="string">"Enter number: "</span>))
+    result = <span class="number">10</span> / num
+<span class="keyword">except</span> <span class="class-name">ValueError</span>:
+    <span class="function">print</span>(<span class="string">"Invalid input!"</span>)
+<span class="keyword">except</span> <span class="class-name">ZeroDivisionError</span>:
+    <span class="function">print</span>(<span class="string">"Cannot divide by zero!"</span>)
+<span class="keyword">except</span> <span class="class-name">Exception</span> <span class="keyword">as</span> e:
+    <span class="function">print</span>(<span class="string">f"Error: <span class="keyword">{</span>e<span class="keyword">}</span>"</span>)
+<span class="keyword">else</span>:
+    <span class="function">print</span>(<span class="string">f"Result: <span class="keyword">{</span>result<span class="keyword">}</span>"</span>)
+<span class="keyword">finally</span>:
+    <span class="function">print</span>(<span class="string">"This always runs"</span>)</pre>
+            </div>
+
+            <h3>Raising Exceptions</h3>
+            <div class="code-block">
+                <pre><span class="keyword">def</span> <span class="function">set_age</span>(age):
+    <span class="keyword">if</span> age < <span class="number">0</span>:
+        <span class="keyword">raise</span> <span class="class-name">ValueError</span>(<span class="string">"Age cannot be negative"</span>)
+    <span class="keyword">return</span> age</pre>
+            </div>
+        </section>
+
+        <!-- OOP -->
+        <section id="oop" class="section">
+            <h2>17. Object-Oriented Programming</h2>
+            
+            <div class="code-block">
+                <pre><span class="keyword">class</span> <span class="class-name">Dog</span>:
+    <span class="comment"># Class attribute</span>
+    species = <span class="string">"Canis familiaris"</span>
+    
+    <span class="comment"># Constructor</span>
+    <span class="keyword">def</span> <span class="function">__init__</span>(self, name, age):
+        self.name = name
+        self.age = age
+    
+    <span class="comment"># Instance method</span>
+    <span class="keyword">def</span> <span class="function">bark</span>(self):
+        <span class="keyword">return</span> <span class="string">f"<span class="keyword">{</span>self.name<span class="keyword">}</span> says Woof!"</span>
+    
+    <span class="comment"># String representation</span>
+    <span class="keyword">def</span> <span class="function">__str__</span>(self):
+        <span class="keyword">return</span> <span class="string">f"<span class="keyword">{</span>self.name<span class="keyword">}</span> is <span class="keyword">{</span>self.age<span class="keyword">}</span> years old"</span>
+
+<span class="comment"># Create object</span>
+dog = <span class="class-name">Dog</span>(<span class="string">"Rex"</span>, <span class="number">5</span>)
+<span class="function">print</span>(dog.bark())    <span class="comment"># Rex says Woof!</span>
+<span class="function">print</span>(dog)           <span class="comment"># Rex is 5 years old</span>
+<span class="function">print</span>(dog.species)   <span class="comment"># Canis familiaris</span></pre>
+            </div>
+
+            <h3>Inheritance</h3>
+            <div class="code-block">
+                <pre><span class="keyword">class</span> <span class="class-name">Animal</span>:
+    <span class="keyword">def</span> <span class="function">__init__</span>(self, name):
+        self.name = name
+    
+    <span class="keyword">def</span> <span class="function">speak</span>(self):
+        <span class="keyword">raise</span> <span class="class-name">NotImplementedError</span>
+
+<span class="keyword">class</span> <span class="class-name">Cat</span>(<span class="class-name">Animal</span>):
+    <span class="keyword">def</span> <span class="function">speak</span>(self):
+        <span class="keyword">return</span> <span class="string">"Meow!"</span>
+
+<span class="keyword">class</span> <span class="class-name">Dog</span>(<span class="class-name">Animal</span>):
+    <span class="keyword">def</span> <span class="function">speak</span>(self):
+        <span class="keyword">return</span> <span class="string">"Woof!"</span></pre>
+            </div>
+
+            <h3>Properties</h3>
+            <div class="code-block">
+                <pre><span class="keyword">class</span> <span class="class-name">Circle</span>:
+    <span class="keyword">def</span> <span class="function">__init__</span>(self, radius):
+        self._radius = radius
+    
+    <span class="decorator">@property</span>
+    <span class="keyword">def</span> <span class="function">radius</span>(self):
+        <span class="keyword">return</span> self._radius
+    
+    <span class="decorator">@radius.setter</span>
+    <span class="keyword">def</span> <span class="function">radius</span>(self, value):
+        <span class="keyword">if</span> value < <span class="number">0</span>:
+            <span class="keyword">raise</span> <span class="class-name">ValueError</span>(<span class="string">"Radius cannot be negative"</span>)
+        self._radius = value
+    
+    <span class="decorator">@property</span>
+    <span class="keyword">def</span> <span class="function">area</span>(self):
+        <span class="keyword">return</span> <span class="number">3.14159</span> * self._radius ** <span class="number">2</span></pre>
+            </div>
+        </section>
+
+        <!-- Modules -->
+        <section id="modules" class="section">
+            <h2>18. Modules and Packages</h2>
+            
+            <div class="code-block">
+                <pre><span class="comment"># Import entire module</span>
+<span class="keyword">import</span> math
+<span class="function">print</span>(math.sqrt(<span class="number">16</span>))
+
+<span class="comment"># Import specific function</span>
+<span class="keyword">from</span> math <span class="keyword">import</span> pi, sqrt
+<span class="function">print</span>(pi)
+
+<span class="comment"># Import with alias</span>
+<span class="keyword">import</span> numpy <span class="keyword">as</span> np
+
+<span class="comment"># Create your own module</span>
+<span class="comment"># mymodule.py</span>
+<span class="keyword">def</span> <span class="function">hello</span>():
+    <span class="keyword">return</span> <span class="string">"Hello from mymodule!"</span></pre>
+            </div>
+
+            <h3>Popular Standard Library Modules</h3>
+            <table>
+                <tr>
+                    <th>Module</th>
+                    <th>Purpose</th>
+                </tr>
+                <tr>
+                    <td><code>math</code></td>
+                    <td>Mathematical functions</td>
+                </tr>
+                <tr>
+                    <td><code>random</code></td>
+                    <td>Random number generation</td>
+                </tr>
+                <tr>
+                    <td><code>os</code></td>
+                    <td>Operating system interface</td>
+                </tr>
+                <tr>
+                    <td><code>sys</code></td>
+                    <td>System-specific parameters</td>
+                </tr>
+                <tr>
+                    <td><code>datetime</code></td>
+                    <td>Date and time</td>
+                </tr>
+                <tr>
+                    <td><code>json</code></td>
+                    <td>JSON parsing</td>
+                </tr>
+                <tr>
+                    <td><code>re</code></td>
+                    <td>Regular expressions</td>
+                </tr>
+            </table>
+        </section>
+
+        <!-- Practice -->
+        <section id="practice" class="section">
+            <h2>19. Practice Problems</h2>
+            
+            <h3>Beginner</h3>
+            <div class="example-box">
+                <h4>1. FizzBuzz <span class="difficulty easy">Easy</span></h4>
+                <p>Print 1-100. Multiples of 3: "Fizz", 5: "Buzz", both: "FizzBuzz"</p>
+                <details>
+                    <summary>View Solution</summary>
+                    <div class="code-block">
+                        <pre><span class="keyword">for</span> i <span class="keyword">in</span> <span class="function">range</span>(<span class="number">1</span>, <span class="number">101</span>):
+    <span class="keyword">if</span> i % <span class="number">15</span> == <span class="number">0</span>:
+        <span class="function">print</span>(<span class="string">"FizzBuzz"</span>)
+    <span class="keyword">elif</span> i % <span class="number">3</span> == <span class="number">0</span>:
+        <span class="function">print</span>(<span class="string">"Fizz"</span>)
+    <span class="keyword">elif</span> i % <span class="number">5</span> == <span class="number">0</span>:
+        <span class="function">print</span>(<span class="string">"Buzz"</span>)
+    <span class="keyword">else</span>:
+        <span class="function">print</span>(i)</pre>
+                    </div>
+                </details>
+            </div>
+
+            <div class="example-box">
+                <h4>2. Factorial <span class="difficulty easy">Easy</span></h4>
+                <p>Calculate factorial of a number using recursion.</p>
+                <details>
+                    <summary>View Solution</summary>
+                    <div class="code-block">
+                        <pre><span class="keyword">def</span> <span class="function">factorial</span>(n):
+    <span class="keyword">if</span> n <= <span class="number">1</span>:
+        <span class="keyword">return</span> <span class="number">1</span>
+    <span class="keyword">return</span> n * <span class="function">factorial</span>(n - <span class="number">1</span>)
+
+<span class="function">print</span>(<span class="function">factorial</span>(<span class="number">5</span>))  <span class="comment"># 120</span></pre>
+                    </div>
+                </details>
+            </div>
+
+            <div class="example-box">
+                <h4>3. Palindrome Check <span class="difficulty easy">Easy</span></h4>
+                <p>Check if a string reads the same forwards and backwards.</p>
+                <details>
+                    <summary>View Solution</summary>
+                    <div class="code-block">
+                        <pre><span class="keyword">def</span> <span class="function">is_palindrome</span>(s):
+    s = s.lower().replace(<span class="string">" "</span>, <span class="string">""</span>)
+    <span class="keyword">return</span> s == s[::-<span class="number">1</span>]
+
+<span class="function">print</span>(<span class="function">is_palindrome</span>(<span class="string">"racecar"</span>))  <span class="comment"># True</span>
+<span class="function">print</span>(<span class="function">is_palindrome</span>(<span class="string">"hello"</span>))    <span class="comment"># False</span></pre>
+                    </div>
+                </details>
+            </div>
+
+            <h3>Intermediate</h3>
+            <div class="example-box">
+                <h4>4. Fibonacci Generator <span class="difficulty medium">Medium</span></h4>
+                <p>Generate first N Fibonacci numbers.</p>
+                <details>
+                    <summary>View Solution</summary>
+                    <div class="code-block">
+                        <pre><span class="keyword">def</span> <span class="function">fibonacci</span>(n):
+    a, b = <span class="number">0</span>, <span class="number">1</span>
+    result = []
+    <span class="keyword">for</span> _ <span class="keyword">in</span> <span class="function">range</span>(n):
+        result.append(a)
+        a, b = b, a + b
+    <span class="keyword">return</span> result
+
+<span class="function">print</span>(<span class="function">fibonacci</span>(<span class="number">10</span>))
+<span class="comment"># [0, 1, 1, 2, 3, 5, 8, 13, 21, 34]</span></pre>
+                    </div>
+                </details>
+            </div>
+
+            <div class="example-box">
+                <h4>5. Anagram Checker <span class="difficulty medium">Medium</span></h4>
+                <p>Check if two strings are anagrams of each other.</p>
+                <details>
+                    <summary>View Solution</summary>
+                    <div class="code-block">
+                        <pre><span class="keyword">def</span> <span class="function">is_anagram</span>(s1, s2):
+    <span class="keyword">return</span> <span class="function">sorted</span>(s1.lower()) == <span class="function">sorted</span>(s2.lower())
+
+<span class="function">print</span>(<span class="function">is_anagram</span>(<span class="string">"listen"</span>, <span class="string">"silent"</span>))  <span class="comment"># True</span></pre>
+                    </div>
+                </details>
+            </div>
+
+            <div class="example-box">
+                <h4>6. Matrix Transpose <span class="difficulty medium">Medium</span></h4>
+                <p>Transpose a matrix (swap rows and columns).</p>
+                <details>
+                    <summary>View Solution</summary>
+                    <div class="code-block">
+                        <pre><span class="keyword">def</span> <span class="function">transpose</span>(matrix):
+    <span class="keyword">return</span> [<span class="function">list</span>(row) <span class="keyword">for</span> row <span class="keyword">in</span> <span class="function">zip</span>(*matrix)]
+
+matrix = [[<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>], [<span class="number">4</span>, <span class="number">5</span>, <span class="number">6</span>]]
+<span class="function">print</span>(<span class="function">transpose</span>(matrix))
+<span class="comment"># [[1, 4], [2, 5], [3, 6]]</span></pre>
+                    </div>
+                </details>
+            </div>
+
+            <h3>Advanced</h3>
+            <div class="example-box">
+                <h4>7. Binary Search <span class="difficulty hard">Hard</span></h4>
+                <p>Implement binary search on a sorted list.</p>
+                <details>
+                    <summary>View Solution</summary>
+                    <div class="code-block">
+                        <pre><span class="keyword">def</span> <span class="function">binary_search</span>(arr, target):
+    low, high = <span class="number">0</span>, <span class="function">len</span>(arr) - <span class="number">1</span>
+    <span class="keyword">while</span> low <= high:
+        mid = (low + high) // <span class="number">2</span>
+        <span class="keyword">if</span> arr[mid] == target:
+            <span class="keyword">return</span> mid
+        <span class="keyword">elif</span> arr[mid] < target:
+            low = mid + <span class="number">1</span>
+        <span class="keyword">else</span>:
+            high = mid - <span class="number">1</span>
+    <span class="keyword">return</span> -<span class="number">1</span>
+
+nums = [<span class="number">1</span>, <span class="number">3</span>, <span class="number">5</span>, <span class="number">7</span>, <span class="number">9</span>, <span class="number">11</span>]
+<span class="function">print</span>(<span class="function">binary_search</span>(nums, <span class="number">7</span>))  <span class="comment"># 3</span></pre>
+                    </div>
+                </details>
+            </div>
+
+            <div class="example-box">
+                <h4>8. Decorator <span class="difficulty hard">Hard</span></h4>
+                <p>Create a timing decorator for functions.</p>
+                <details>
+                    <summary>View Solution</summary>
+                    <div class="code-block">
+                        <pre><span class="keyword">import</span> time
+
+<span class="keyword">def</span> <span class="function">timer</span>(func):
+    <span class="keyword">def</span> <span class="function">wrapper</span>(*args, **kwargs):
+        start = time.time()
+        result = func(*args, **kwargs)
+        end = time.time()
+        <span class="function">print</span>(<span class="string">f"<span class="keyword">{</span>func.__name__<span class="keyword">}</span> took <span class="keyword">{</span>end-start:.4f<span class="keyword">}</span>s"</span>)
+        <span class="keyword">return</span> result
+    <span class="keyword">return</span> wrapper
+
+<span class="decorator">@timer</span>
+<span class="keyword">def</span> <span class="function">slow_function</span>():
+    time.sleep(<span class="number">1</span>)
+
+<span class="function">slow_function</span>()  <span class="comment"># slow_function took 1.0012s</span></pre>
+                    </div>
+                </details>
+            </div>
+
+            <div class="tip">
+                <strong>💡 Next Steps:</strong>
+                <ul>
+                    <li>Practice on LeetCode, HackerRank, or Codewars</li>
+                    <li>Build projects: web scraper, API, game</li>
+                    <li>Learn frameworks: Django, Flask, FastAPI</li>
+                    <li>Explore data science: NumPy, Pandas, Matplotlib</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <h3>Happy Pythoning!</h3>
+            <p>The best way to learn is by doing. Keep coding!</p>
+            <p style="margin-top: 20px; opacity: 0.8;">Created with ❤️ for Python Learners</p>
+        </footer>
+    </main>
+
+    <script>
+        // Dark Mode
+        const darkModeToggle = document.getElementById('darkModeToggle');
+        const body = document.body;
+        const isDark = localStorage.getItem('pyDarkMode') === 'true';
+        if (isDark) { body.classList.add('dark-mode'); darkModeToggle.innerHTML = '&#9788;'; }
+        darkModeToggle.addEventListener('click', () => {
+            body.classList.toggle('dark-mode');
+            const dark = body.classList.contains('dark-mode');
+            localStorage.setItem('pyDarkMode', dark);
+            darkModeToggle.innerHTML = dark ? '&#9788;' : '&#9790;';
+        });
+
+        // Sidebar Toggle
+        const sidebarToggle = document.getElementById('sidebarToggle');
+        const sidebar = document.getElementById('sidebar');
+        const mainContent = document.querySelector('.main-content');
+
+        sidebarToggle.addEventListener('click', () => {
+            sidebar.classList.toggle('active');
+            sidebarToggle.classList.toggle('active');
+            mainContent.classList.toggle('shifted');
+            sidebarToggle.innerHTML = sidebar.classList.contains('active') ? '&#10005;' : '&#9776;';
+        });
+
+        document.querySelectorAll('.sidebar a').forEach(a => {
+            a.addEventListener('click', function(e) {
+                e.preventDefault();
+                const el = document.getElementById(this.getAttribute('href').substring(1));
+                if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                if (window.innerWidth <= 900) {
+                    sidebar.classList.remove('active');
+                    sidebarToggle.classList.remove('active');
+                    mainContent.classList.remove('shifted');
+                    sidebarToggle.innerHTML = '&#9776;';
+                }
+            });
+        });
+
+        // Highlight current section
+        const sections = document.querySelectorAll('.section');
+        const navLinks = document.querySelectorAll('.sidebar a');
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(s => { if (pageYOffset >= s.offsetTop - 100) current = s.id; });
+            navLinks.forEach(l => {
+                l.classList.remove('active');
+                if (l.getAttribute('href').substring(1) === current) l.classList.add('active');
+            });
+        });
+
+        // Open sidebar on desktop
+        if (window.innerWidth > 900) {
+            sidebar.classList.add('active');
+            sidebarToggle.classList.add('active');
+            mainContent.classList.add('shifted');
+            sidebarToggle.innerHTML = '&#10005;';
+        }
+    </script>
+</body>
+</html>
